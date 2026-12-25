@@ -23,25 +23,16 @@ footer{text-align:center;color:#91a095;font-size:11px;line-height:1.8;margin-top
 <div class="stats"><div class="stat"><b id="wantCount">0</b><small>求めているもの</small></div><div class="stat"><b id="offerCount">0</b><small>譲れるもの</small></div></div>
 <h2 class="section-title">♡ 求めているもの</h2><p class="section-sub">探しているトレカ</p><div id="wanted" class="cards"></div>
 <h2 class="section-title">♡ 譲れるもの</h2><p class="section-sub">交換に出せるトレカ</p><div id="offered" class="cards"></div>
-<footer>Saraのトレカ求め・譲れるリストです。<br>このページは閲覧専用です。掲載内容の変更は管理者がGitHubから行います。</footer>
+<footer>Saraのトレカ求め・譲れるリストです。<br>このページは閲覧専用です。掲載内容は管理者のスプレッドシートから更新されます。</footer>
 </main>
 <script>
-/*
-  カードの登録はこの下の wanted / offered に追加します。
-  写真はGitHubリポジトリ内の images フォルダにアップロードし、
-  photo に "images/写真のファイル名.jpg" と書いてください。
-  写真がない場合は photo: "" のままでOKです。
-*/
-const wanted = [
-  // 例：{ name: "チェウォン", photo: "images/chaewon.jpg" },
-];
-const offered = [
-  // 例：{ name: "サクラ", photo: "images/sakura.jpg", quantity: 2 },
-];
+// Googleスプレッドシートの内容を読み込みます（閲覧専用）。
+const SHEET_ID = "1-xgwB-ctL-pFRa2aQ8F44xj7yhZRoKPzoCyl2bPfdHI";
+const SHEET_GID = "0";
 
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function cardHTML(card,isOffer){
- const photo=card.photo?`<img src="${escapeHTML(card.photo)}" alt="${escapeHTML(card.name)}のトレカ写真" loading="lazy">`:`<div class="card-art">🌿</div>`;
+ const photo=card.photo?`<img src="${escapeHTML(card.photo)}" alt="${escapeHTML(card.name)}のトレカ写真" loading="lazy" onerror="this.style.display='none'">`:`<div class="card-art">🌿</div>`;
  const quantity=Math.max(0,Number(card.quantity)||0);
  const stock=isOffer?`<div class="stock ${quantity===0?"out":""}">${quantity===0?"在庫切れ":`残り ${quantity}枚`}</div>`:"";
  return `<article class="card">${photo}<div class="member">${escapeHTML(card.name)}</div>${stock}</article>`;
@@ -50,11 +41,40 @@ function renderList(id,list,isOffer){
  const el=document.getElementById(id);
  el.innerHTML=list.length?list.map(card=>cardHTML(card,isOffer)).join(""):`<div class="empty">${isOffer?"今は譲れるカードがありません":"今は求めているカードがありません"}</div>`;
 }
-function render(){
+function render(wanted,offered){
  renderList("wanted",wanted,false);renderList("offered",offered,true);
  document.getElementById("wantCount").textContent=wanted.length;
  document.getElementById("offerCount").textContent=offered.length;
 }
-render();
+function cellValue(cell){return cell && cell.v != null ? String(cell.f ?? cell.v).trim() : "";}
+async function loadCards(){
+ const wantedEl=document.getElementById("wanted"), offeredEl=document.getElementById("offered");
+ wantedEl.innerHTML='<div class="empty">カードを読み込み中…</div>';
+ offeredEl.innerHTML='<div class="empty">カードを読み込み中…</div>';
+ try{
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=out:json`;
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok) throw new Error("シートを読み込めませんでした");
+  const raw=await response.text();
+  const jsonText=raw.slice(raw.indexOf("{"),raw.lastIndexOf("}")+1);
+  const data=JSON.parse(jsonText);
+  const rows=data.table.rows||[];
+  const wanted=[],offered=[];
+  rows.forEach(row=>{
+   const c=row.c||[];
+   const type=cellValue(c[0]), name=cellValue(c[1]), quantity=cellValue(c[2]), photo=cellValue(c[3]);
+   if(!name) return;
+   const card={name,quantity:Number(quantity)||0,photo};
+   if(type==="求めているもの") wanted.push(card);
+   if(type==="譲れるもの") offered.push(card);
+  });
+  render(wanted,offered);
+ }catch(error){
+  console.error(error);
+  wantedEl.innerHTML='<div class="empty">読み込めませんでした。スプレッドシートの共有設定を確認してください。</div>';
+  offeredEl.innerHTML='<div class="empty">読み込めませんでした。時間をおいて再読み込みしてください。</div>';
+ }
+}
+loadCards();
 </script>
 </body></html>
