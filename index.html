@@ -8,129 +8,53 @@
 <style>
 :root{--deep:#355b4d;--green:#668d79;--sage:#a9c5ad;--mint:#dcebdd;--pale:#edf5ec;--cream:#fffef9;--line:#c4d7c4;--rose:#b47c88;--text:#3e554b;--muted:#7b9185;--shadow:0 10px 28px rgba(63,94,75,.09)}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f5f8f0,#edf5ec 55%,#f8f8f1);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
-header{padding:18px 16px 34px;background:repeating-linear-gradient(135deg,#dcebdc 0 18px,#e8f0e4 18px 36px,#d5e5d7 36px 54px);border-bottom:1px solid #c9dacb}
-.nav{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;color:var(--deep);font-weight:800;font-size:13px;letter-spacing:.08em}
-.nav span:last-child{background:#fafff8d9;border:1px solid var(--line);border-radius:30px;padding:8px 12px}
-.hero{max-width:760px;margin:30px auto 0;background:var(--cream);border:1.5px solid var(--line);border-radius:35px 35px 55px 35px;text-align:center;padding:26px 16px 28px;box-shadow:var(--shadow);position:relative}
-.bow{font-size:42px;position:absolute;top:-31px;left:calc(50% - 23px);filter:drop-shadow(0 3px 2px #9eb9a1)}
-h1{font:italic 700 clamp(34px,7vw,58px) Georgia,serif;color:var(--deep);margin:13px 0 6px;letter-spacing:-2px}
-.kicker{letter-spacing:.35em;font-size:12px;font-weight:900;color:var(--green)}
-.subtitle{margin:12px 0 0;font-size:15px;letter-spacing:.13em}
-main{max-width:850px;margin:auto;padding:20px 16px 60px}
-.profile{display:flex;align-items:center;gap:13px;background:#fafff8;border:1px solid var(--line);border-radius:20px;padding:13px 16px;box-shadow:var(--shadow);margin-bottom:18px}
-.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#cfe4d0,#edf4df);font-size:24px}
-.profile strong{display:block;color:var(--deep);font-size:17px}.profile small{color:var(--muted)}
-.status{margin-left:auto;background:#e3f0e2;color:#547c61;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:800}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:16px 0}
-button{font:inherit;cursor:pointer;border:1px solid #a8c3ad;border-radius:22px;background:#fffef9;color:var(--deep);padding:10px 15px;font-weight:800;transition:.15s}
-button:hover{background:#e7f1e5}button:active{transform:translateY(1px)}
-button.primary{background:var(--green);color:white;border-color:var(--green)}button.danger{color:#9b6873;border-color:#d9b9bf;background:#fff9f8}
-.panel{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:17px 19px;margin:15px 0;box-shadow:var(--shadow)}
-.panel h2{margin:0 0 12px;font-size:16px;color:var(--deep)}
-.announcement{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px dashed #dce5d9;font-size:13px}.announcement:last-child{border:0}
-.pill{font-size:10px;font-weight:900;letter-spacing:.05em;color:#fff;background:var(--rose);border-radius:20px;padding:4px 8px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 26px}
-.stat{background:linear-gradient(145deg,#fafff8,#e4f0e3);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center}
-.stat b{display:block;font-size:23px;color:var(--deep)}.stat small{font-size:11px;color:var(--muted);font-weight:700}
-.section-title{font:italic 700 32px Georgia,serif;color:var(--deep);margin:26px 0 14px;display:flex;align-items:center;gap:15px}.section-title:after{content:"";height:1px;border-top:2px dashed #b8cdb9;flex:1}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.tabs button.active{background:#dcebdd;border-color:#8eaf94}
-.album{margin:0 0 13px;border:1px solid var(--line);background:#e7f0e6;border-radius:23px;overflow:hidden}
-.album summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:19px 17px;font-size:17px;font-weight:900;color:var(--deep);min-height:70px}
-.album summary::-webkit-details-marker{display:none}.heart{color:#71977b;font-size:21px}.count{margin-left:auto;color:#6e8977;font-size:13px;font-weight:700;white-space:nowrap}.chev{font-size:18px;transition:.2s}details[open] .chev{transform:rotate(180deg)}
-.cards{padding:0 13px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
-.card{background:#fffefb;border:1px solid #d0dfce;border-radius:17px;padding:12px;text-align:center;min-height:135px;display:flex;flex-direction:column;justify-content:center;gap:7px;position:relative}
-.card-art{height:62px;border-radius:12px;background:linear-gradient(145deg,#e8f1df,#d4e8d7);display:grid;place-items:center;font-size:28px;color:#71927b}
-.member{font-weight:900;font-size:14px;color:var(--deep)}.tag{font-size:11px;font-weight:900;border-radius:20px;padding:4px 9px;display:inline-block;width:max-content;margin:auto}.want{background:#f4e8ec;color:#9b6977}.offer{background:#e3efe4;color:#52795e}
-.card small{color:#829188;font-size:10px}.card button{padding:6px 9px;font-size:11px}
-.stock{font-size:12px;font-weight:900;color:#54795e;background:#e7f1e5;border-radius:20px;padding:5px 8px;width:max-content;max-width:100%;margin:auto}.stock.out{color:#9b5865;background:#f6e7e9}.empty{color:#8b9a8e;text-align:center;padding:20px;font-size:13px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.formpanel{background:#f9fcf6;border:1px solid var(--line);border-radius:20px;padding:16px}
-label{display:block;font-size:12px;font-weight:800;color:#60796a;margin:10px 0 5px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #c3d5c3;border-radius:12px;background:white;color:var(--text);font:inherit;outline-color:#83a98b}
-textarea{min-height:72px;resize:vertical}
-.formpanel button{margin-top:13px;width:100%}
-.trade{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed #dce5d9;font-size:13px}.trade:last-child{border:0}.trade strong{color:var(--deep)}.trade .state{margin-left:auto;font-size:11px;background:#e7f0e6;border-radius:15px;padding:5px 8px;white-space:nowrap}
-footer{text-align:center;color:#91a095;font-size:11px;line-height:1.8;margin-top:28px}
-@media(max-width:560px){.grid2{grid-template-columns:1fr}.stats{gap:7px}.stat b{font-size:20px}.hero{margin-top:27px}.toolbar{align-items:flex-start}.toolbar button{flex:1}.album summary{font-size:15px}}
+header{padding:18px 16px 34px;background:repeating-linear-gradient(135deg,#dcebdc 0 18px,#e8f0e4 18px 36px,#d5e5d7 36px 54px);border-bottom:1px solid #c9dacb}.nav{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;color:var(--deep);font-weight:800;font-size:13px;letter-spacing:.08em}.nav span:last-child{background:#fafff8d9;border:1px solid var(--line);border-radius:30px;padding:8px 12px}
+.hero{max-width:760px;margin:30px auto 0;background:var(--cream);border:1.5px solid var(--line);border-radius:35px 35px 55px 35px;text-align:center;padding:26px 16px 28px;box-shadow:var(--shadow);position:relative}.bow{font-size:42px;position:absolute;top:-31px;left:calc(50% - 23px);filter:drop-shadow(0 3px 2px #9eb9a1)}h1{font:italic 700 clamp(34px,7vw,58px) Georgia,serif;color:var(--deep);margin:13px 0 6px;letter-spacing:-2px}.kicker{letter-spacing:.35em;font-size:12px;font-weight:900;color:var(--green)}.subtitle{margin:12px 0 0;font-size:15px;letter-spacing:.13em}
+main{max-width:850px;margin:auto;padding:20px 16px 60px}.profile{display:flex;align-items:center;gap:13px;background:#fafff8;border:1px solid var(--line);border-radius:20px;padding:13px 16px;box-shadow:var(--shadow);margin-bottom:18px}.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#cfe4d0,#edf4df);font-size:24px}.profile strong{display:block;color:var(--deep);font-size:17px}.profile small{color:var(--muted)}.status{margin-left:auto;background:#e3f0e2;color:#547c61;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 26px}.stat{background:linear-gradient(145deg,#fafff8,#e4f0e3);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center}.stat b{display:block;font-size:23px;color:var(--deep)}.stat small{font-size:11px;color:var(--muted);font-weight:700}
+.section-title{font:italic 700 32px Georgia,serif;color:var(--deep);margin:26px 0 14px;display:flex;align-items:center;gap:15px}.section-title:after{content:"";height:1px;border-top:2px dashed #b8cdb9;flex:1}.section-sub{font-size:12px;color:var(--muted);margin:-7px 0 13px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}.card{background:#fffefb;border:1px solid #d0dfce;border-radius:17px;padding:12px;text-align:center;min-height:145px;display:flex;flex-direction:column;justify-content:center;gap:8px}.card img{width:100%;height:125px;object-fit:contain;background:#f3f7ef;border-radius:12px}.card-art{height:90px;border-radius:12px;background:linear-gradient(145deg,#e8f1df,#d4e8d7);display:grid;place-items:center;font-size:34px;color:#71927b}.member{font-weight:900;font-size:14px;color:var(--deep);overflow-wrap:anywhere}.stock{font-size:12px;font-weight:900;color:#54795e;background:#e7f1e5;border-radius:20px;padding:5px 8px;width:max-content;max-width:100%;margin:auto}.stock.out{color:#9b5865;background:#f6e7e9}.empty{color:#8b9a8e;text-align:center;padding:24px 15px;font-size:13px;background:#fafff8;border:1px dashed var(--line);border-radius:16px}
+footer{text-align:center;color:#91a095;font-size:11px;line-height:1.8;margin-top:35px}@media(max-width:560px){.stats{gap:7px}.stat b{font-size:20px}.hero{margin-top:27px}.section-title{font-size:29px}}
 </style>
 </head>
 <body>
-<header>
- <div class="nav"><span>SARA'S TRADING ROOM</span><span>🎀 PERSONAL COLLECTION</span></div>
- <div class="hero"><div class="bow">🎀</div><h1>Sara's Wishlist</h1><div class="kicker">LE SSERAFIM</div><p class="subtitle">トレカ交換・求め / 譲り リスト</p></div>
-</header>
+<header><div class="nav"><span>SARA'S TRADING ROOM</span><span>🌿 PERSONAL COLLECTION</span></div><div class="hero"><div class="bow">🎀</div><h1>Sara's Wishlist</h1><div class="kicker">LE SSERAFIM</div><p class="subtitle">トレカ交換・求め / 譲り リスト</p></div></header>
 <main>
- <div class="profile"><div class="avatar">🌿</div><div><strong>Sara</strong><small>LE SSERAFIM photocards</small></div><span class="status">TRADING LIST</span></div>
- <div class="toolbar"><div>最終更新：<strong id="updated">初期設定</strong></div><div style="display:flex;gap:7px"><button onclick="render()">↻ 更新</button></div></div>
- <section class="panel"><h2>🌱 お知らせ</h2><div id="notices"><div class="announcement">ようこそ！Saraのトレカ交換リストです。</div></div></section>
- <div class="stats"><div class="stat"><b id="wantCount">0</b><small>求めているカード</small></div><div class="stat"><b id="offerCount">0</b><small>譲れるカード</small></div></div>
- <h2 class="section-title">Albums</h2>
- <div class="tabs"><button class="active" onclick="filterCards('all',this)">すべて</button><button onclick="filterCards('求',this)">求め</button><button onclick="filterCards('譲',this)">譲り</button></div>
- <div id="albums"></div>
- <h2 class="section-title">Add to list</h2>
- <section class="panel"><div class="grid2">
-  <div class="formpanel"><h2>♡ 求めているもの・譲れるものを登録</h2>
-   <label for="albumName">アルバム・グッズ名</label><input id="albumName" placeholder="例：SPAGHETTI">
-   <label for="member">メンバー / 種類</label><input id="member" placeholder="例：CHAEWON">
-   <label for="kind">登録タイプ</label><select id="kind" onchange="toggleQuantity()"><option value="求">求め</option><option value="譲">譲れる</option></select>
-   <div id="quantityWrap"><label for="quantity">譲れる枚数</label><input id="quantity" type="number" min="0" max="999" value="1" inputmode="numeric"></div>
-   <label for="memo">メモ（任意）</label><input id="memo" placeholder="例：封入トレカ・通常盤">
-   <label for="photo">トレカの写真（任意）</label><input id="photo" type="file" accept="image/*">
-   <small style="display:block;color:#829188;margin-top:5px">写真を登録するとカード一覧に表示されます。</small>
-   <button class="primary" onclick="addCard()">＋ リストに追加</button>
-  </div>
- </div></section>
- <footer>Saraのトレカ求め・譲れるリストです。<br>現在のデータ・写真はこのブラウザ内に保存されます。Xで誰でも見られる公開URLにするには、オンライン公開と共有保存先の設定が別途必要です。<br>住所・電話番号・学校名などの個人情報は掲載しないでください。</footer>
+<div class="profile"><div class="avatar">🌿</div><div><strong>Sara</strong><small>LE SSERAFIM photocards</small></div><span class="status">TRADING LIST</span></div>
+<div class="stats"><div class="stat"><b id="wantCount">0</b><small>求めているもの</small></div><div class="stat"><b id="offerCount">0</b><small>譲れるもの</small></div></div>
+<h2 class="section-title">♡ 求めているもの</h2><p class="section-sub">探しているトレカ</p><div id="wanted" class="cards"></div>
+<h2 class="section-title">♡ 譲れるもの</h2><p class="section-sub">交換に出せるトレカ</p><div id="offered" class="cards"></div>
+<footer>Saraのトレカ求め・譲れるリストです。<br>このページは閲覧専用です。掲載内容の変更は管理者がGitHubから行います。</footer>
 </main>
 <script>
-const starter=[["MADE MY NIGHT",8],["PUREFLOW",9],["PUREFLOW TOUR",5],["SS24 POP-UP SHOP",1],["EASY",9],["FIM'S CLUB",1],["SPAGHETTI",12]];
-let data=JSON.parse(localStorage.getItem("saraWishlist")||"null");
-if(!data)data=starter.map(([name,n])=>({name,cards:Array.from({length:n},(_,i)=>({member:["SAKURA","CHAEWON","YUNJIN","KAZUHA","EUNCHAE"][i%5],kind:i%3===0?"譲":"求",memo:""}))}));
-let trades=JSON.parse(localStorage.getItem("saraTrades")||"[]"),currentFilter="all";
-function persist(){localStorage.setItem("saraWishlist",JSON.stringify(data));localStorage.setItem("saraUpdated",new Date().toLocaleString("ja-JP"));render()}
-function render(){
- const host=document.getElementById("albums");host.innerHTML="";
- data.forEach((a,idx)=>{const cards=a.cards.map((c,ci)=>({...c,ci})).filter(c=>currentFilter==="all"||c.kind===currentFilter);if(!cards.length&&currentFilter!=="all")return;
-  const d=document.createElement("details");d.className="album";const s=document.createElement("summary");s.innerHTML=`<span class="heart">♥</span><span>${esc(a.name)}</span><span class="count">${a.cards.length}枚</span><span class="chev">⌄</span>`;d.appendChild(s);
-  const grid=document.createElement("div");grid.className="cards";if(!cards.length)grid.innerHTML='<div class="empty">まだ登録がありません</div>';
-  cards.forEach(c=>{const el=document.createElement("div");el.className="card";const soldOut=c.kind==="譲"&&Number(c.quantity??1)<=0;
-  el.innerHTML=`${c.photo?`<img src="${c.photo}" alt="トレカ写真" style="width:100%;height:118px;object-fit:contain;background:#f3f7ef;border-radius:12px">`:`<div class="card-art">🌿</div>`}<div class="member">${esc(c.member)}</div><span class="tag ${c.kind==="求"?"want":"offer"}">${c.kind==="求"?"求め":"譲れる"}</span>${c.kind==="譲"?`<div class="stock ${soldOut?"out":""}">${soldOut?"在庫切れ":`残り ${Number(c.quantity??1)}枚`}</div>`:""}<small>${esc(c.memo||"")}</small><button class="danger" onclick="removeCard(${idx},${c.ci})">削除</button>`;grid.appendChild(el)});d.appendChild(grid);host.appendChild(d);
- });
- const wants=data.reduce((n,a)=>n+a.cards.filter(c=>c.kind==="求").length,0),offers=data.reduce((n,a)=>n+a.cards.filter(c=>c.kind==="譲").length,0);
- document.getElementById("wantCount").textContent=wants;document.getElementById("offerCount").textContent=offers;
- document.getElementById("updated").textContent=localStorage.getItem("saraUpdated")||"初期サンプル";
- document.getElementById("notices").innerHTML=`<div class="announcement"><span class="pill">WELCOME</span> Saraのトレカ交換リストへようこそ！</div><div class="announcement">🌿 求め ${wants}枚 ・ 譲り ${offers}枚 を登録中</div>`;
+/*
+  カードの登録はこの下の wanted / offered に追加します。
+  写真はGitHubリポジトリ内の images フォルダにアップロードし、
+  photo に "images/写真のファイル名.jpg" と書いてください。
+  写真がない場合は photo: "" のままでOKです。
+*/
+const wanted = [
+  // 例：{ name: "チェウォン", photo: "images/chaewon.jpg" },
+];
+const offered = [
+  // 例：{ name: "サクラ", photo: "images/sakura.jpg", quantity: 2 },
+];
 
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function cardHTML(card,isOffer){
+ const photo=card.photo?`<img src="${escapeHTML(card.photo)}" alt="${escapeHTML(card.name)}のトレカ写真" loading="lazy">`:`<div class="card-art">🌿</div>`;
+ const quantity=Math.max(0,Number(card.quantity)||0);
+ const stock=isOffer?`<div class="stock ${quantity===0?"out":""}">${quantity===0?"在庫切れ":`残り ${quantity}枚`}</div>`:"";
+ return `<article class="card">${photo}<div class="member">${escapeHTML(card.name)}</div>${stock}</article>`;
 }
-function toggleQuantity(){
- const isOffer=document.getElementById("kind").value==="譲";
- document.getElementById("quantityWrap").style.display=isOffer?"block":"none";
+function renderList(id,list,isOffer){
+ const el=document.getElementById(id);
+ el.innerHTML=list.length?list.map(card=>cardHTML(card,isOffer)).join(""):`<div class="empty">${isOffer?"今は譲れるカードがありません":"今は求めているカードがありません"}</div>`;
 }
-async function addCard(){
- const name=document.getElementById("albumName").value.trim(),
- member=document.getElementById("member").value.trim(),
- kind=document.getElementById("kind").value,
- memo=document.getElementById("memo").value.trim(),
- file=document.getElementById("photo").files[0],
- quantity=kind==="譲"?Math.max(0,parseInt(document.getElementById("quantity").value||"0",10)):null;
- if(!name||!member){alert("アルバム名とメンバー名を入力してね。");return}
- let photo="";
- if(file){
-  if(!file.type.startsWith("image/")){alert("画像ファイルを選んでね。");return}
-  try{photo=await compressImage(file)}catch(e){alert("写真を読み込めませんでした。別の画像を試してね。");return}
- }
- let a=data.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!a){a={name,cards:[]};data.push(a)}
- a.cards.push({member,kind,memo,photo,quantity});
- document.getElementById("member").value="";document.getElementById("memo").value="";
- document.getElementById("photo").value="";document.getElementById("quantity").value="1";
- try{persist()}catch(e){alert("保存容量を超えた可能性があります。写真の枚数やサイズを減らしてね。")}
+function render(){
+ renderList("wanted",wanted,false);renderList("offered",offered,true);
+ document.getElementById("wantCount").textContent=wanted.length;
+ document.getElementById("offerCount").textContent=offered.length;
 }
-function compressImage(file){
- return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const max=900,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.78))};img.src=reader.result};reader.readAsDataURL(file)})
-}
-function removeCard(i,j){if(confirm("このカードを削除しますか？")){data[i].cards.splice(j,1);persist()}}
-function filterCards(f,btn){currentFilter=f;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-toggleQuantity();render();
+render();
 </script>
 </body></html>
