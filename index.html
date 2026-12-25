@@ -47,33 +47,42 @@ function render(wanted,offered){
  document.getElementById("offerCount").textContent=offered.length;
 }
 function cellValue(cell){return cell && cell.v != null ? String(cell.f ?? cell.v).trim() : "";}
-async function loadCards(){
+function loadCards(){
  const wantedEl=document.getElementById("wanted"), offeredEl=document.getElementById("offered");
  wantedEl.innerHTML='<div class="empty">カードを読み込み中…</div>';
  offeredEl.innerHTML='<div class="empty">カードを読み込み中…</div>';
- try{
-  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=out:json`;
-  const response=await fetch(url,{cache:"no-store"});
-  if(!response.ok) throw new Error("シートを読み込めませんでした");
-  const raw=await response.text();
-  const jsonText=raw.slice(raw.indexOf("{"),raw.lastIndexOf("}")+1);
-  const data=JSON.parse(jsonText);
-  const rows=data.table.rows||[];
-  const wanted=[],offered=[];
-  rows.forEach(row=>{
-   const c=row.c||[];
-   const type=cellValue(c[0]), name=cellValue(c[1]), quantity=cellValue(c[2]), photo=cellValue(c[3]);
-   if(!name) return;
-   const card={name,quantity:Number(quantity)||0,photo};
-   if(type==="求めているもの") wanted.push(card);
-   if(type==="譲れるもの") offered.push(card);
-  });
-  render(wanted,offered);
- }catch(error){
-  console.error(error);
-  wantedEl.innerHTML='<div class="empty">読み込めませんでした。スプレッドシートの共有設定を確認してください。</div>';
-  offeredEl.innerHTML='<div class="empty">読み込めませんでした。時間をおいて再読み込みしてください。</div>';
- }
+ // JSONPを使い、GitHub PagesからGoogle Sheetsを読み込めるようにします。
+ const callbackName="sheetCallback";
+ window[callbackName]=function(data){
+  try{
+   const rows=data.table.rows||[];
+   const wanted=[],offered=[];
+   rows.forEach(row=>{
+    const c=row.c||[];
+    const type=cellValue(c[0]), name=cellValue(c[1]), quantity=cellValue(c[2]), photo=cellValue(c[3]);
+    if(!name) return;
+    const card={name,quantity:Number(quantity)||0,photo};
+    if(type==="求めているもの") wanted.push(card);
+    if(type==="譲れるもの") offered.push(card);
+   });
+   render(wanted,offered);
+  }catch(error){
+   console.error(error);
+   showLoadError();
+  }
+  const script=document.getElementById("sheet-loader");
+  if(script) script.remove();
+  delete window[callbackName];
+ };
+ const script=document.createElement("script");
+ script.id="sheet-loader";
+ script.onerror=()=>{showLoadError();script.remove();delete window[callbackName];};
+ script.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=${encodeURIComponent("out:json;responseHandler:"+callbackName)}`;
+ document.head.appendChild(script);
+}
+function showLoadError(){
+ document.getElementById("wanted").innerHTML='<div class="empty">読み込めませんでした。スプレッドシートの公開設定を確認してください。</div>';
+ document.getElementById("offered").innerHTML='<div class="empty">読み込めませんでした。時間をおいて再読み込みしてください。</div>';
 }
 loadCards();
 </script>
