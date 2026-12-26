@@ -178,6 +178,29 @@ footer{font-size:12px;line-height:1.9}
 .gacha-hint{font-size:11px;color:#819486;margin:12px 0 0}
 @media(max-width:560px){.gacha-section{padding:18px 12px 20px}.gacha-title{font-size:20px}}
 
+
+/* Compact photocard layout: keep the real portrait ratio without oversized card frames */
+.cards{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));align-items:start;gap:12px}
+.card{min-width:0;min-height:0;height:auto;padding:8px;gap:6px;justify-content:flex-start;border-radius:14px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:5.5 / 8.5;object-fit:contain;border-radius:9px}
+.card-art{height:auto;aspect-ratio:5.5 / 8.5;display:grid;place-items:center;font-size:30px}
+.card .member{font-size:13px;line-height:1.35;min-height:0;overflow-wrap:anywhere}
+.card .group-tag,.card .stock,.card .new-badge{font-size:10px;padding:3px 7px}
+.member-section{padding:11px;margin-bottom:15px;border-radius:16px}
+.member-heading{margin-bottom:9px;padding-bottom:8px}
+.member-heading h3{font-size:16px}
+.member-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:9px}
+.gacha-result .card{max-width:190px;min-height:0;height:auto;padding:9px}
+.gacha-result .card img{height:auto;aspect-ratio:5.5 / 8.5;object-fit:contain}
+@media(min-width:700px){.member-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .card{min-height:0;padding:7px;gap:5px}
+  .card img,.card-art{height:auto;aspect-ratio:5.5 / 8.5}
+  .member-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .member-heading h3{font-size:15px}
+}
+
 </style>
 </head>
 <body>
