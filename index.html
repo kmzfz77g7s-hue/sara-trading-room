@@ -99,25 +99,33 @@ function loadAnnouncements(){
  const el=document.getElementById("announcementList"),cb="announcementSheetCallback";
  let finished=false;
  const script=document.createElement("script");script.id="announcement-sheet-loader";
- const timeout=window.setTimeout(()=>{if(finished)return;finished=true;el.innerHTML='<div class="announcement-empty">お知らせを読み込めませんでした。シート名と公開設定を確認してください。</div>';script.remove();delete window[cb];},12000);
- const readCell=cell=>{if(!cell)return "";const value=cell.v!=null?cell.v:cell.f;return value==null?"":String(value).trim();};
+ const cleanup=()=>{script.remove();try{delete window[cb];}catch(e){window[cb]=undefined;}};
+ const timeout=window.setTimeout(()=>{if(finished)return;finished=true;el.innerHTML='<div class="announcement-empty">読み込みがタイムアウトしました。シートの公開状態かシート名を確認してください。</div>';cleanup();},15000);
+ const readCell=cell=>{if(!cell)return "";const value=cell.f!=null?cell.f:cell.v;return value==null?"":String(value).trim();};
  window[cb]=function(data){
   if(finished)return;finished=true;clearTimeout(timeout);
   try{
-   if(!data||!data.table||!Array.isArray(data.table.rows))throw new Error("スプレッドシートの応答形式が違います");
-   const cols=data.table.cols||[];
-   const findCol=(name,fallback)=>{const i=cols.findIndex(col=>String(col.label||col.id||"").replace(/\\s/g,"").includes(name));return i>=0?i:fallback;};
+   if(data&&Array.isArray(data.errors)&&data.errors.length){throw new Error(data.errors.map(x=>x.detailed_message||x.message||x.reason||"不明なエラー").join(" / "));}
+   if(!data||!data.table||!Array.isArray(data.table.rows))throw new Error("表データが返ってきませんでした。");
+   const rows=data.table.rows,cols=data.table.cols||[];
+   const clean=s=>String(s||"").replace(/\s/g,"");
+   const findCol=(name,fallback)=>{const i=cols.findIndex(col=>clean(col.label||col.id).includes(name));return i>=0?i:fallback;};
    const indexes={status:findCol("公開",0),date:findCol("日付",1),type:findCol("種類",2),title:findCol("タイトル",3),body:findCol("内容",4)};
-   const items=data.table.rows.map(row=>{const c=row.c||[];return{status:readCell(c[indexes.status]),date:readCell(c[indexes.date]),type:readCell(c[indexes.type]),title:readCell(c[indexes.title]),body:readCell(c[indexes.body])};})
-    .filter(x=>x.title&&x.status!=="非表示"&&x.status.toUpperCase()!=="FALSE"&&x.status!=="0");
-   if(!items.length){el.innerHTML='<div class="announcement-empty">お知らせが見つかりません。2行目の「公開」と「タイトル」を確認してください。</div>';return;}
+   const raw=rows.map(row=>{const c=row.c||[];return{status:readCell(c[indexes.status]),date:readCell(c[indexes.date]),type:readCell(c[indexes.type]),title:readCell(c[indexes.title]),body:readCell(c[indexes.body])};});
+   const items=raw.filter(x=>x.title&&x.status.trim()==="表示");
+   if(!items.length){
+    const sample=raw[0]||{};
+    const detail=`取得した行数：${rows.length}行 / 1行目の公開欄：${sample.status||"空欄"} / タイトル欄：${sample.title||"空欄"}`;
+    el.innerHTML=`<div class="announcement-empty">お知らせデータを取得したけど、表示対象が見つかりません。<br>${escapeHTML(detail)}<br>「公開」が表示、タイトルが入力済みか確認してください。</div>`;
+    return;
+   }
    el.innerHTML=items.map(x=>{const typeClass=x.type.includes("重要")?"important":"";return `<article class="announcement-item"><div class="announcement-meta">${x.type?`<span class="announcement-type ${typeClass}">${escapeHTML(x.type)}</span>`:""}${x.date?`<span class="announcement-date">${escapeHTML(x.date)}</span>`:""}</div><h3 class="announcement-title">${escapeHTML(x.title)}</h3>${x.body?`<div class="announcement-body">${escapeHTML(x.body)}</div>`:""}</article>`;}).join("");
-  }catch(error){console.error("お知らせ読み込みエラー:",error);el.innerHTML='<div class="announcement-empty">お知らせの読み込みに失敗しました。シート名「お知らせ」と列の並びを確認してください。</div>';}finally{script.remove();delete window[cb];}
+  }catch(error){console.error("お知らせ読み込みエラー:",error);el.innerHTML=`<div class="announcement-empty">お知らせの読み込みに失敗しました。<br>${escapeHTML(error.message||String(error))}</div>`;}finally{cleanup();}
  };
- script.onerror=()=>{if(finished)return;finished=true;clearTimeout(timeout);el.innerHTML='<div class="announcement-empty">お知らせを読み込めませんでした。共有設定を確認してください。</div>';script.remove();delete window[cb];};
- script.src=`https://docs.google.com/spreadsheets/d/${ANNOUNCEMENT_SHEET_ID}/gviz/tq?sheet=${encodeURIComponent("お知らせ")}&headers=1&tqx=${encodeURIComponent("out:json;responseHandler:"+cb)}`;document.head.appendChild(script);
+ script.onerror=()=>{if(finished)return;finished=true;clearTimeout(timeout);el.innerHTML='<div class="announcement-empty">Googleスプレッドシートに接続できません。公開設定とシート名「お知らせ」を確認してください。</div>';cleanup();};
+ script.src=`https://docs.google.com/spreadsheets/d/${ANNOUNCEMENT_SHEET_ID}/gviz/tq?sheet=${encodeURIComponent("お知らせ")}&headers=1&tqx=${encodeURIComponent("out:json;responseHandler:"+cb)}`;
+ document.head.appendChild(script);
 }
-
 function loadReviews(){
  const el=document.getElementById("reviews"),cb="reviewSheetCallback";
  let finished=false;
