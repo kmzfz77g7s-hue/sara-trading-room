@@ -82,6 +82,7 @@ to{opacity:1;transform:translateY(0)}}
 <script>
 const SHEET_ID="1-xgwB-ctL-pFRa2aQ8F44xj7yhZRoKPzoCyl2bPfdHI";
 const SHEET_GID="0";
+const ANNOUNCEMENT_SHEET_ID="10_7XmvOSM1ceWPPltiokKIwPdKJShijWDPm1idQpzY0";
 let allWanted=[],allOffered=[];
 const groups=new Set(["LE SSERAFIM","Hearts2Hearts","ILLIT"]);
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
@@ -104,7 +105,7 @@ function loadAnnouncements(){
  el.innerHTML=items.map(x=>{const typeClass=x.type.includes("重要")?"important":"";return `<article class="announcement-item"><div class="announcement-meta">${x.type?`<span class="announcement-type ${typeClass}">${escapeHTML(x.type)}</span>`:""}${x.date?`<span class="announcement-date">${escapeHTML(x.date)}</span>`:""}</div><h3 class="announcement-title">${escapeHTML(x.title)}</h3>${x.body?`<div class="announcement-body">${escapeHTML(x.body)}</div>`:""}</article>`;}).join("");
  }catch(error){console.error(error);el.innerHTML='<div class="announcement-empty">お知らせを読み込めませんでした。</div>';}finally{script.remove();delete window[cb];}};
  script.onerror=()=>{if(finished)return;finished=true;clearTimeout(timeout);el.innerHTML='<div class="announcement-empty">お知らせを読み込めませんでした。シート名と公開設定を確認してください。</div>';script.remove();delete window[cb];};
- script.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent("お知らせ")}&headers=1&tqx=${encodeURIComponent("out:json;responseHandler:"+cb)}`;document.head.appendChild(script);
+ script.src=`https://docs.google.com/spreadsheets/d/${ANNOUNCEMENT_SHEET_ID}/gviz/tq?sheet=${encodeURIComponent("お知らせ")}&headers=1&tqx=${encodeURIComponent("out:json;responseHandler:"+cb)}`;document.head.appendChild(script);
 }
 
 function loadReviews(){
