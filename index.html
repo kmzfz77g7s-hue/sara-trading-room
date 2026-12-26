@@ -99,12 +99,22 @@ function loadAnnouncements(){
  const el=document.getElementById("announcementList"),cb="announcementSheetCallback";
  let finished=false;
  const script=document.createElement("script");script.id="announcement-sheet-loader";
- const timeout=window.setTimeout(()=>{if(finished)return;finished=true;el.innerHTML='<div class="announcement-empty">お知らせを読み込めませんでした。時間をおいて再読み込みしてください。</div>';script.remove();delete window[cb];},10000);
- window[cb]=function(data){if(finished)return;finished=true;clearTimeout(timeout);try{const rows=data.table.rows||[];const items=rows.map(row=>{const c=row.c||[];return{status:cellValue(c[0]),date:cellValue(c[1]),type:cellValue(c[2]),title:cellValue(c[3]),body:cellValue(c[4])};}).filter(x=>x.title&&x.status!=="非表示"&&x.status!=="FALSE"&&x.status!=="0");
- if(!items.length){el.innerHTML='<div class="announcement-empty">現在お知らせはありません。</div>';return;}
- el.innerHTML=items.map(x=>{const typeClass=x.type.includes("重要")?"important":"";return `<article class="announcement-item"><div class="announcement-meta">${x.type?`<span class="announcement-type ${typeClass}">${escapeHTML(x.type)}</span>`:""}${x.date?`<span class="announcement-date">${escapeHTML(x.date)}</span>`:""}</div><h3 class="announcement-title">${escapeHTML(x.title)}</h3>${x.body?`<div class="announcement-body">${escapeHTML(x.body)}</div>`:""}</article>`;}).join("");
- }catch(error){console.error(error);el.innerHTML='<div class="announcement-empty">お知らせを読み込めませんでした。</div>';}finally{script.remove();delete window[cb];}};
- script.onerror=()=>{if(finished)return;finished=true;clearTimeout(timeout);el.innerHTML='<div class="announcement-empty">お知らせを読み込めませんでした。シート名と公開設定を確認してください。</div>';script.remove();delete window[cb];};
+ const timeout=window.setTimeout(()=>{if(finished)return;finished=true;el.innerHTML='<div class="announcement-empty">お知らせを読み込めませんでした。シート名と公開設定を確認してください。</div>';script.remove();delete window[cb];},12000);
+ const readCell=cell=>{if(!cell)return "";const value=cell.v!=null?cell.v:cell.f;return value==null?"":String(value).trim();};
+ window[cb]=function(data){
+  if(finished)return;finished=true;clearTimeout(timeout);
+  try{
+   if(!data||!data.table||!Array.isArray(data.table.rows))throw new Error("スプレッドシートの応答形式が違います");
+   const cols=data.table.cols||[];
+   const findCol=(name,fallback)=>{const i=cols.findIndex(col=>String(col.label||col.id||"").replace(/\\s/g,"").includes(name));return i>=0?i:fallback;};
+   const indexes={status:findCol("公開",0),date:findCol("日付",1),type:findCol("種類",2),title:findCol("タイトル",3),body:findCol("内容",4)};
+   const items=data.table.rows.map(row=>{const c=row.c||[];return{status:readCell(c[indexes.status]),date:readCell(c[indexes.date]),type:readCell(c[indexes.type]),title:readCell(c[indexes.title]),body:readCell(c[indexes.body])};})
+    .filter(x=>x.title&&x.status!=="非表示"&&x.status.toUpperCase()!=="FALSE"&&x.status!=="0");
+   if(!items.length){el.innerHTML='<div class="announcement-empty">お知らせが見つかりません。2行目の「公開」と「タイトル」を確認してください。</div>';return;}
+   el.innerHTML=items.map(x=>{const typeClass=x.type.includes("重要")?"important":"";return `<article class="announcement-item"><div class="announcement-meta">${x.type?`<span class="announcement-type ${typeClass}">${escapeHTML(x.type)}</span>`:""}${x.date?`<span class="announcement-date">${escapeHTML(x.date)}</span>`:""}</div><h3 class="announcement-title">${escapeHTML(x.title)}</h3>${x.body?`<div class="announcement-body">${escapeHTML(x.body)}</div>`:""}</article>`;}).join("");
+  }catch(error){console.error("お知らせ読み込みエラー:",error);el.innerHTML='<div class="announcement-empty">お知らせの読み込みに失敗しました。シート名「お知らせ」と列の並びを確認してください。</div>';}finally{script.remove();delete window[cb];}
+ };
+ script.onerror=()=>{if(finished)return;finished=true;clearTimeout(timeout);el.innerHTML='<div class="announcement-empty">お知らせを読み込めませんでした。共有設定を確認してください。</div>';script.remove();delete window[cb];};
  script.src=`https://docs.google.com/spreadsheets/d/${ANNOUNCEMENT_SHEET_ID}/gviz/tq?sheet=${encodeURIComponent("お知らせ")}&headers=1&tqx=${encodeURIComponent("out:json;responseHandler:"+cb)}`;document.head.appendChild(script);
 }
 
